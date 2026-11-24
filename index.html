@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta name="title" content="SoundingBoxes: What, When, and Where Sounds Occur in Videos">
+  <meta name="description" content="SoundingBoxes is a single audio-visual model that captions, timestamps, transcribes, and localizes every sound event in a video.">
+  <meta name="keywords" content="audio-visual learning, sound source localization, audio captioning, sound event detection, speaker diarization, dense audio-visual grounding, multimodal LLM">
+  <meta name="author" content="Mengyu Yang, Oriol Nieto, Johannes Imort, Anqi Yang, Zhiwen Cao, Naji Khosravan, James Hays, Justin Salamon, Bryan Russell, Prem Seetharaman">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Georgia Institute of Technology and Adobe Research">
+  <meta property="og:title" content="SoundingBoxes: What, When, and Where Sounds Occur in Videos">
+  <meta property="og:description" content="SoundingBoxes is a single audio-visual model that captions, timestamps, transcribes, and localizes every sound event in a video.">
+  <meta property="article:published_time" content="2024-01-01T00:00:00.000Z">
+  <meta property="article:author" content="https://mengyu.page/">
+  <meta property="article:author" content="https://www.urinieto.com/about/">
+  <meta property="article:author" content="https://research.adobe.com/person/johannes-imort/">
+  <meta property="article:author" content="https://anqiyang.github.io/">
+  <meta property="article:author" content="https://www.linkedin.com/in/zhiwen-cao-874712160/">
+  <meta property="article:author" content="https://www.najikhosravan.com/">
+  <meta property="article:author" content="https://faculty.cc.gatech.edu/~hays/">
+  <meta property="article:author" content="https://www.justinsalamon.com/">
+  <meta property="article:author" content="https://bryanrussell.org/">
+  <meta property="article:author" content="https://pseeth.github.io/">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="KEYWORD1">
+  <meta property="article:tag" content="KEYWORD2">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@YOUR_TWITTER_HANDLE">
+  <meta name="twitter:creator" content="@AUTHOR_TWITTER_HANDLE">
+  <meta name="twitter:title" content="SoundingBoxes: What, When, and Where Sounds Occur in Videos">
+  <meta name="twitter:description" content="SoundingBoxes is a single audio-visual model that captions, timestamps, transcribes, and localizes every sound event in a video.">
+
+  <meta name="citation_title" content="SoundingBoxes: What, When, and Where Sounds Occur in Videos">
+  <meta name="citation_author" content="Yang, Mengyu">
+  <meta name="citation_author_institution" content="Georgia Institute of Technology">
+  <meta name="citation_author_institution" content="Adobe Research">
+  <meta name="citation_author" content="Nieto, Oriol">
+  <meta name="citation_author_institution" content="Adobe Research">
+  <meta name="citation_author" content="Imort, Johannes">
+  <meta name="citation_author_institution" content="Adobe Research">
+  <meta name="citation_author" content="Yang, Anqi">
+  <meta name="citation_author_institution" content="Adobe Research">
+  <meta name="citation_author" content="Cao, Zhiwen">
+  <meta name="citation_author_institution" content="Adobe Research">
+  <meta name="citation_author" content="Khosravan, Naji">
+  <meta name="citation_author_institution" content="Adobe Research">
+  <meta name="citation_author" content="Hays, James">
+  <meta name="citation_author_institution" content="Georgia Institute of Technology">
+  <meta name="citation_author" content="Salamon, Justin">
+  <meta name="citation_author_institution" content="Adobe Research">
+  <meta name="citation_author" content="Russell, Bryan">
+  <meta name="citation_author_institution" content="Adobe Research">
+  <meta name="citation_author" content="Seetharaman, Prem">
+  <meta name="citation_author_institution" content="Adobe Research">
+  <meta name="citation_publication_date" content="2024">
+  <meta name="citation_conference_title" content="CONFERENCE_NAME">
+  
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <title>SoundingBoxes: What, When, and Where Sounds Occur in Videos</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,400i,500i,700|Noto+Sans:400,400i,600|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css?v=73102e6a">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css?v=93ebfe2b">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css?v=4bc09d0d">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css?v=aa084f01">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css?v=0736d44a">
+  <link rel="stylesheet" href="static/css/sb-player.css?v=7897311a">
+  <link rel="stylesheet" href="static/css/sb-hero.css?v=e58e59c7">
+  <link rel="stylesheet" href="static/css/sb-bench.css?v=61a9b7a9">
+  <link rel="stylesheet" href="static/css/modes-figs.css?v=78c61a8b">
+  <link rel="stylesheet" href="static/css/bench-compare.css?v=b0a0ca66">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js?v=c4198f8a"></script>
+  <script src="static/js/bulma-carousel.min.js?v=aad3a8f2"></script>
+  <script src="static/js/bulma-slider.min.js?v=e3ca6665"></script>
+  <script src="static/js/index.js?v=8dfa79e7"></script>
+  <script defer src="static/js/teaser.js?v=fe092c03"></script>
+  <script defer src="static/player/clips.js?v=bb9f5d1d"></script>
+  <script defer src="static/js/sb-core.js?v=5bbac0a7"></script>
+  <script defer src="static/js/sb-hero.js?v=61a50aec"></script>
+  <script defer src="static/js/sb-player.js?v=e2a2763a"></script>
+  <script defer src="static/js/modes-figs.js?v=67773e43"></script>
+  <script defer src="static/bench/examples.js?v=1b6dc97c"></script>
+  <script defer src="static/js/bench-compare.js?v=dca1646e"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "SoundingBoxes: What, When, and Where Sounds Occur in Videos",
+    "description": "SoundingBoxes is a single audio-visual model that captions, timestamps, transcribes, and localizes every sound event in a video.",
+    "author": [
+      {"@type": "Person", "name": "Mengyu Yang", "url": "https://mengyu.page/", "affiliation": [{"@type": "Organization", "name": "Georgia Institute of Technology"}, {"@type": "Organization", "name": "Adobe Research"}]},
+      {"@type": "Person", "name": "Oriol Nieto", "url": "https://www.urinieto.com/about/", "affiliation": {"@type": "Organization", "name": "Adobe Research"}},
+      {"@type": "Person", "name": "Johannes Imort", "url": "https://research.adobe.com/person/johannes-imort/", "affiliation": {"@type": "Organization", "name": "Adobe Research"}},
+      {"@type": "Person", "name": "Anqi Yang", "url": "https://anqiyang.github.io/", "affiliation": {"@type": "Organization", "name": "Adobe Research"}},
+      {"@type": "Person", "name": "Zhiwen Cao", "url": "https://www.linkedin.com/in/zhiwen-cao-874712160/", "affiliation": {"@type": "Organization", "name": "Adobe Research"}},
+      {"@type": "Person", "name": "Naji Khosravan", "url": "https://www.najikhosravan.com/", "affiliation": {"@type": "Organization", "name": "Adobe Research"}},
+      {"@type": "Person", "name": "James Hays", "url": "https://faculty.cc.gatech.edu/~hays/", "affiliation": {"@type": "Organization", "name": "Georgia Institute of Technology"}},
+      {"@type": "Person", "name": "Justin Salamon", "url": "https://www.justinsalamon.com/", "affiliation": {"@type": "Organization", "name": "Adobe Research"}},
+      {"@type": "Person", "name": "Bryan Russell", "url": "https://bryanrussell.org/", "affiliation": {"@type": "Organization", "name": "Adobe Research"}},
+      {"@type": "Person", "name": "Prem Seetharaman", "url": "https://pseeth.github.io/", "affiliation": {"@type": "Organization", "name": "Adobe Research"}}
+    ],
+    "datePublished": "2024-01-01",
+    "publisher": {
+      "@type": "Organization",
+      "name": "CONFERENCE_OR_JOURNAL_NAME"
+    },
+    "keywords": ["audio-visual learning", "sound source localization", "audio captioning", "sound event detection", "speaker diarization"],
+    "abstract": "Understanding the sounds in a video requires knowing what each sound is, when it occurs, and where it is coming from. Existing works address these questions through separate tasks, such as sound source localization, diarization, timestamping, and captioning, leading to specialized models and disconnected outputs. We instead unify these into one task called dense audio-visual grounding and train a single model, SoundingBoxes, that jointly captions, timestamps, transcribes, and localizes every sound event. To train our model, we develop an annotation pipeline that cascades specialized and reasoning models to generate labels at scale. On a new benchmark that evaluates all three jointly, SoundingBoxes nearly doubles the performance of Gemini 3.1 Pro. It also achieves state-of-the-art on sound source localization and speaker attribution, while remaining competitive on timestamping and captioning.",
+    "citation": "BIBTEX_CITATION_HERE",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "RESEARCH_AREA_1"
+      },
+      {
+        "@type": "Thing", 
+        "name": "RESEARCH_AREA_2"
+      }
+    ]
+  }
+  </script>
+  
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-widescreen">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title"><span class="title-main">SoundingBoxes:</span><br><span class="title-subline">What, When, and Where Sounds Occur in Videos</span></h1>
+            <div class="is-size-5 publication-authors publication-names">
+              <span class="author-block"><a href="https://mengyu.page/" target="_blank" rel="noopener">Mengyu Yang</a><sup>1,2*</sup>,</span>
+              <span class="author-block"><a href="https://www.urinieto.com/about/" target="_blank" rel="noopener">Oriol Nieto</a><sup>2</sup>,</span>
+              <span class="author-block"><a href="https://research.adobe.com/person/johannes-imort/" target="_blank" rel="noopener">Johannes Imort</a><sup>2</sup>,</span>
+              <span class="author-block"><a href="https://anqiyang.github.io/" target="_blank" rel="noopener">Anqi Yang</a><sup>2</sup>,</span>
+              <span class="author-block"><a href="https://www.linkedin.com/in/zhiwen-cao-874712160/" target="_blank" rel="noopener">Zhiwen Cao</a><sup>2</sup>,</span>
+              <span class="author-block"><a href="https://www.najikhosravan.com/" target="_blank" rel="noopener">Naji Khosravan</a><sup>2</sup>,</span><br>
+              <span class="author-block"><a href="https://faculty.cc.gatech.edu/~hays/" target="_blank" rel="noopener">James Hays</a><sup>1</sup>,</span>
+              <span class="author-block"><a href="https://www.justinsalamon.com/" target="_blank" rel="noopener">Justin Salamon</a><sup>2</sup>,</span>
+              <span class="author-block"><a href="https://bryanrussell.org/" target="_blank" rel="noopener">Bryan Russell</a><sup>2</sup>,</span>
+              <span class="author-block"><a href="https://pseeth.github.io/" target="_blank" rel="noopener">Prem Seetharaman</a><sup>2</sup></span>
+            </div>
+
+            <div class="publication-authors publication-affiliations">
+              <span class="author-block"><sup>1</sup>Georgia Institute of Technology</span>
+              <span class="author-block"><sup>2</sup>Adobe Research</span>
+            </div>
+            <div class="publication-authors publication-note">
+              <span class="author-block">(<sup>*</sup>Work done during an internship at Adobe Research)</span>
+            </div>
+
+
+            <div class="column has-text-centered">
+              <span class="link-block">
+                <a href="#" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section lead-band">
+    <div class="container is-max-widescreen">
+      <p class="lead-text">
+        For every sound event in a video, <strong>SoundingBoxes</strong> predicts <em>what</em> each sound is,<br class="lead-break">
+        <em>when</em> it happens, and <em>where</em> it comes from, all in a single pass.
+      </p>
+    </div>
+  </section>
+
+  <section class="section sb-hero-section" id="hero-demo">
+    <div class="container is-max-widescreen">
+      <div id="sb-hero" class="sb-hero" data-clips="clip20,clip11,clip01,clip21,clip08,clip05,clip14,clip07,clip10,clip09,clip19,clip18,clip06,clip03,clip23"></div>
+    </div>
+  </section>
+
+
+  <section class="section" id="ways">
+    <div class="container is-max-widescreen">
+      <h2 class="title has-text-centered is-3">Three ways to use SoundingBoxes</h2>
+      <div class="mf-grid" id="mf-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="explore">
+    <div class="container is-max-widescreen">
+      <h2 class="title has-text-centered is-3">Explore the results</h2>
+      <div id="sb-player" class="sb-player" data-clips="clip20,clip10,clip11,clip01,clip17,clip22,clip24"></div>
+    </div>
+  </section>
+
+  <section class="section" id="benchmark" aria-labelledby="benchmark-title">
+    <div class="container is-max-widescreen">
+      <h2 class="title has-text-centered is-3" id="benchmark-title">Dense Audio-Visual Grounding</h2>
+      <p class="bm-lead">
+        We define the <strong>dense audio-visual grounding</strong> task, which requires a model to identify every sound event in
+        a video and predict <em>what</em> it is, <em>when</em> it happens, and <em>where</em> it comes from. To evaluate this
+        task, we introduce <strong>AVATAR-300</strong>, a benchmark featuring 300 clips from
+        <a href="https://hahyeon610.github.io/Video-centric_Audio_Visual_Localization/" target="_blank" rel="noopener">AVATAR</a>,
+        balanced across its four scenarios (single-sound, mixed-sound, multi-entity, and off-screen). For each sound source, it
+        provides the sound category, timestamps, and bounding boxes, or marks the source as off-screen when it isn't visible.
+      </p>
+
+      <ol class="bm-levels" aria-label="Three cumulative levels">
+          <li class="bm-step">
+            <svg viewBox="0 0 64 40" aria-hidden="true"><rect x="8" y="13" width="22" height="5" class="filldark"/><rect x="24" y="24" width="30" height="5" class="fillgrey"/><line x1="40" y1="8" x2="40" y2="36" class="head"/><path d="M35.5 3.5h9L40 9.5z" class="fillink"/></svg>
+            <span class="bm-step-name"><em>When</em></span>
+            <span class="bm-step-desc">Correct timestamps</span>
+          </li>
+          <li class="bm-step">
+            <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M15 8.5h41a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H15L5 20z" class="tag"/><circle cx="13" cy="20" r="2" class="tag"/><line x1="22" y1="20" x2="49" y2="20" class="txt"/></svg>
+            <span class="bm-step-name">+ <em>What</em></span>
+            <span class="bm-step-desc">Correct sound category mentioned</span>
+            <svg class="bm-arrow" viewBox="0 0 18 9" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 4.5H13M13 1.5L17.5 4.5L13 7.5Z"/></svg>
+          </li>
+          <li class="bm-step">
+            <svg viewBox="0 0 64 40" aria-hidden="true"><rect x="4" y="4" width="56" height="32" class="frame"/><rect x="30" y="9" width="20" height="23" fill="rgba(0,158,115,0.22)" stroke="#009E73" stroke-width="2"/><rect x="30" y="5" width="9" height="5" fill="#009E73"/></svg>
+            <span class="bm-step-name">+ <em>Where</em></span>
+            <span class="bm-step-desc">Correct source boxed</span>
+            <svg class="bm-arrow" viewBox="0 0 18 9" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 4.5H13M13 1.5L17.5 4.5L13 7.5Z"/></svg>
+          </li>
+          <li class="bm-result"><span class="bm-step-name">= Grounding F1<svg class="bm-arrow" viewBox="0 0 18 9" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 4.5H13M13 1.5L17.5 4.5L13 7.5Z"/></svg></span></li>
+      </ol>
+
+      <figure class="bm-chart" aria-labelledby="bm-chart-cap">
+        <ul class="bm-legend" aria-hidden="true"><li><i class="bm-key bm-qwen"></i>Qwen3-Omni-Instruct</li><li><i class="bm-key bm-gemini"></i>Gemini 3.1 Pro</li><li><i class="bm-key bm-sb"></i>SoundingBoxes</li></ul>
+        <div class="bm-plotarea" aria-hidden="true">
+          <div class="bm-axis"><span style="--y:100">100</span><span style="--y:75">75</span><span style="--y:50">50</span><span style="--y:25">25</span><span style="--y:0">0</span></div>
+          <div class="bm-groups">
+            <div class="bm-group">
+              <div class="bm-plot"><div class="bm-bar bm-qwen" style="--v:31.1"><span>31.1</span></div><div class="bm-bar bm-gemini" style="--v:65.5"><span>65.5</span></div><div class="bm-bar bm-sb" style="--v:84.4"><span>84.4</span></div></div>
+              <div class="bm-level"><em>When</em></div>
+              <div class="bm-delta">+18.9 over Gemini 3.1 Pro</div>
+            </div>
+            <div class="bm-group">
+              <div class="bm-plot"><div class="bm-bar bm-qwen" style="--v:12.1"><span>12.1</span></div><div class="bm-bar bm-gemini" style="--v:58.4"><span>58.4</span></div><div class="bm-bar bm-sb" style="--v:79.6"><span>79.6</span></div></div>
+              <div class="bm-level">+ <em>What</em></div>
+              <div class="bm-delta">+21.2 over Gemini 3.1 Pro</div>
+            </div>
+            <div class="bm-group">
+              <div class="bm-plot"><div class="bm-bar bm-qwen" style="--v:2.7"><span>2.7</span></div><div class="bm-bar bm-gemini" style="--v:31.2"><span>31.2</span></div><div class="bm-bar bm-sb" style="--v:60.8"><span>60.8</span></div></div>
+              <div class="bm-level">+ <em>Where</em><small>= Grounding F1</small></div>
+              <div class="bm-delta">+29.6 over Gemini 3.1 Pro</div>
+            </div>
+          </div>
+        </div>
+<div class="is-sr-only">
+        <table>
+          <caption>F1 (%) on AVATAR-300 at each cumulative level</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">When</th><th scope="col">+ What</th><th scope="col">+ Where (Grounding F1)</th></tr></thead>
+          <tbody><tr><th scope="row">Qwen3-Omni-Instruct</th><td>31.1</td><td>12.1</td><td>2.7</td></tr><tr><th scope="row">Gemini 3.1 Pro</th><td>65.5</td><td>58.4</td><td>31.2</td></tr><tr><th scope="row">SoundingBoxes</th><td>84.4</td><td>79.6</td><td>60.8</td></tr></tbody>
+        </table>
+        </div>
+        <figcaption id="bm-chart-cap" class="bm-caption">F1 (%) on AVATAR-300 at each level.</figcaption>
+      </figure>
+
+      <h3 class="bc-title">Examples</h3>
+      <ul class="bc-legend" aria-label="Box legend"><li><svg class="bc-swatch" viewBox="0 0 20 13" aria-hidden="true"><rect x="1" y="1" width="18" height="11" rx="1.5" class="pred"/></svg>Model prediction</li><li><svg class="bc-swatch" viewBox="0 0 20 13" aria-hidden="true"><rect x="1" y="1" width="18" height="11" rx="1.5" class="gt"/><rect x="1" y="1" width="18" height="11" rx="1.5" class="gt-dash"/></svg>Ground truth</li></ul>
+      <div id="bench-compare" role="region" aria-label="AVATAR-300 examples: SoundingBoxes and Gemini 3.1 Pro"></div>
+    </div>
+  </section>
+
+  <section class="section" id="BibTeX">
+    <div class="container is-max-widescreen content">
+      <h2 class="title has-text-centered">BibTeX</h2>
+      <pre><code>@article{yang2026soundingboxes,
+    title = {SoundingBoxes: What, When, and Where Sounds Occur in Videos},
+    author = {Mengyu Yang and Oriol Nieto and Johannes Imort and Anqi Yang and Zhiwen Cao and Naji Khosravan and James Hays and Justin Salamon and Bryan Russell and Prem Seetharaman},
+    year = {2026},
+}</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

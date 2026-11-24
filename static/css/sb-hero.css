@@ -1,0 +1,118 @@
+/* Hero (static/js/sb-hero.js): three labeled modules, Where (video with source boxes) | What (live feed) over a
+   full-width When (one lane per source), and a numbered clip strip. Frames are hairlines on white; module names are the
+   lead-in's italic words. Box / stage / timeline lane styles come from sb-player.css. */
+.sb-hero-section { padding-top: 0.5rem; padding-bottom: 2.5rem; }
+.sb-hero { --sb-label-w: 250px; --sb-icon-w: 0px;  /* no lane-end icon in the hero: lanes run to the edge */
+  --ink: #1c1c1c; --grey: #6f6f6f; --grey-2: #9a9a9a; --hair: #e4e4e4; --hair-2: #cfcfcf;
+  --frame: #d9d9d9; font-family: 'Noto Sans', sans-serif; color: var(--ink); }
+
+/* modules */
+.sb-hero-grid { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas: "where what" "when when"; }
+.sb-hmod-where { grid-area: where; }
+.sb-hmod-what { grid-area: what; }
+.sb-hmod-when { grid-area: when; }
+.sb-hmod { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--frame); background: #fff;
+  padding: 0.7rem 0.9rem 0.9rem; }
+.sb-hmod-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem; border-bottom: 1px solid var(--hair); min-width: 0; }
+.sb-hmod-name { font-family: 'Google Sans', sans-serif; font-style: italic; font-weight: 500; font-size: 1.2rem; line-height: 1.2; color: var(--ink); }
+.sb-hmod-desc { font-size: 0.85rem; color: var(--grey); min-width: 0; }
+/* When: the Explore player's timeline legend (sb-player.css .sb-legend), at the header's right end; on its own line,
+   left-aligned, when the header wraps (phones) */
+.sb-hmod-head .sb-legend { margin-left: auto; align-self: center; }
+.sb-hmod-body { position: relative; flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+
+/* What: the feed fills the module (same height as Where); the panel never scrolls: sounding lines are on top and
+   upcoming lines that do not fit fade out at the bottom (the scroller is absolutely positioned, so it adds no height) */
+.sb-hero-out { position: relative; flex: 1 1 auto; min-height: 260px; }
+.sb-hero-scroll { position: absolute; inset: 0; overflow: hidden; padding: 0 0 0.4rem; }
+.sb-hero-scroll.is-clipped { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent); }
+
+/* speakers, pinned at the top */
+/* one speaker per line, the full label wrapping (fixed per clip: the panel does not move while the clip plays); at most
+   three lines, then the label popup */
+.sb-hero-speakers { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; padding-bottom: 0.6rem; margin-bottom: 0.7rem;
+  border-bottom: 1px solid #e4e4e4; }
+.sb-hspeaker { display: flex; align-items: baseline; gap: 0.4rem; font-size: 0.78rem; line-height: 1.35; color: #9a9a9a; max-width: 100%;
+  min-width: 0; transition: color 0.2s; }
+.sb-hspeaker b { font-family: 'Noto Sans', sans-serif; font-variant-numeric: tabular-nums; font-size: 0.7rem; font-weight: 600; color: var(--c);
+  border-bottom: 2px solid var(--c); line-height: 1.3; }
+.sb-hspeaker-text { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+  line-clamp: 3; overflow-wrap: anywhere; }
+.sb-hspeaker.is-speaking { color: #1c1c1c; }
+
+/* lines: the sounding ones large and dark, upcoming ones smaller and grey; a line slides out when its window ends */
+.sb-hero-list { list-style: none; margin: 0; padding: 0; position: relative; }
+.sb-hrow { position: relative; padding: 0.35rem 0 0.55rem; cursor: pointer; background: #fff; }
+.sb-hrow-head { display: flex; align-items: baseline; gap: 0.55rem; font-size: 0.7rem; color: #9a9a9a; }
+.sb-hrow-head b { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c); }
+.sb-hrow-time { font-variant-numeric: tabular-nums; }
+.sb-hrow-vis { margin-left: auto; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+.sb-hrow-text { font-family: 'Google Sans', sans-serif; font-size: 1rem; line-height: 1.3; color: #9a9a9a; margin-top: 0.1rem;
+  transition: font-size 300ms ease, color 300ms ease; }
+.sb-hrow.is-sound .sb-hrow-text { font-family: 'Noto Sans', sans-serif; font-style: italic; }
+.sb-hrow.upcoming .sb-hrow-head b { opacity: 0.6; }
+.sb-hrow.active .sb-hrow-text { font-size: 1.45rem; color: #1c1c1c; }
+.sb-hrow.active.is-sound .sb-hrow-text { font-size: 1.15rem; }
+.sb-hrow.active .sb-hrow-head { color: #6f6f6f; }
+.sb-hrow:hover .sb-hrow-text { color: #444; }
+.sb-hrow.active:hover .sb-hrow-text { color: #1c1c1c; }
+.sb-hrow.leaving { position: absolute; left: 0; right: 0; margin: 0; pointer-events: none;
+  transition: transform 350ms ease, opacity 350ms ease; }
+.sb-hrow.leaving.go { transform: translateY(-14px); opacity: 0; }
+
+/* When: the printed chart of the results player (hairline axis, hatched off screen, dotted cuts, playhead) */
+.sb-hero-timeline { position: relative; user-select: none; }
+.sb-hero .sb-axis { height: 34px; }
+.sb-hero .sb-cut { top: 30px; }
+.sb-hero .sb-playhead { top: 24px; }
+.sb-hero .sb-lane-label { cursor: default; }
+.sb-hspeaker.is-truncated:focus-visible { outline: 2px solid #0072B2; outline-offset: 2px; }
+
+/* scrubbing (Hero.bindScrub): drag the playhead or press / drag on the tracks; no page scroll while dragging on touch */
+.sb-hero .sb-hero-timeline .sb-track { cursor: ew-resize; touch-action: none; }
+.sb-hero .sb-hero-timeline .sb-bar { cursor: pointer; }
+.sb-hero .sb-playhead { pointer-events: auto; cursor: ew-resize; touch-action: none; z-index: 8; outline: none; }
+.sb-hero .sb-playhead-grip { position: absolute; top: -10px; bottom: 0; left: -9px; width: 18px; }
+.sb-hero .sb-playhead:hover, .sb-hero.is-scrubbing .sb-playhead { border-left-width: 2px; }
+.sb-hero .sb-playhead:focus-visible .sb-playhead-grip { box-shadow: 0 0 0 2px #0072B2; border-radius: 4px; }
+.sb-hero.is-scrubbing, .sb-hero.is-scrubbing * { cursor: ew-resize !important; }
+@media (pointer: coarse) { .sb-hero .sb-playhead-grip { left: -14px; width: 28px; } }
+
+/* sound */
+.sb-unmute { position: absolute; right: 10px; top: 10px; z-index: 3; cursor: pointer; line-height: 1.3; display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: 'Noto Sans', sans-serif; font-size: 0.8rem; font-weight: 600; background: #fff; color: #1c1c1c;
+  border: 1px solid #1c1c1c; border-radius: 0; padding: 0.3rem 0.75rem; }
+.sb-unmute:hover { background: #1c1c1c; color: #fff; }
+.sb-unmute.is-hidden { display: none; }
+
+.sb-hero-strip { display: flex; justify-content: center; gap: 1rem; margin-top: 1.1rem; flex-wrap: wrap; }
+.sb-hthumb { width: 190px; padding: 0 0 5px; border: none; background: none; cursor: pointer;
+  box-shadow: inset 0 -2px 0 transparent; transition: box-shadow 0.15s; }
+.sb-hthumb-frame { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; opacity: 0.8;
+  transition: opacity 0.15s; }
+.sb-hthumb-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sb-hthumb:hover .sb-hthumb-frame, .sb-hthumb.is-active .sb-hthumb-frame { opacity: 1; }
+.sb-hthumb.is-active { box-shadow: inset 0 -2px 0 #1c1c1c; }
+
+/* narrow: Where, When, What stacked */
+@media (max-width: 900px) {
+  .sb-hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "where" "when" "what"; gap: 0.9rem; }
+  .sb-hero-out { flex: none; height: 280px; min-height: 0; }
+  .sb-hero { --sb-label-w: 190px; }
+  .sb-hthumb { width: calc(33.3% - 0.8rem); min-width: 92px; }
+  .sb-hrow.active .sb-hrow-text { font-size: 1.25rem; }
+}
+@media (max-width: 768px) {
+  .sb-hero { --sb-label-w: 0px; }
+  .sb-hmod { padding: 0.6rem 0.7rem 0.75rem; }
+  .sb-hmod-desc { font-size: 0.8rem; }
+  .sb-hmod-head .sb-legend { margin-left: 0; justify-content: flex-start; flex-basis: 100%; margin-top: 0.35rem; }
+  .sb-hero .sb-lane { flex-direction: column; align-items: stretch; }
+  /* labels sit above their spans; the cut / playhead hairlines pass behind the label text */
+  .sb-hero .sb-lane-label { flex: none; width: fit-content; max-width: 100%; padding: 0 0.3rem 2px 0; position: relative; z-index: 7;
+    background: #fff; }
+  .sb-hero .sb-axis .sb-lane-label { display: none; }
+}

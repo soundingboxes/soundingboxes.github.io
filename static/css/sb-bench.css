@@ -1,0 +1,78 @@
+
+#benchmark { --ink: #1c1c1c; --grey: #6f6f6f; --hair: #e4e4e4; --sb: #0072B2; color: var(--ink); font-family: 'Noto Sans', sans-serif; }
+.bm-lead { text-align: center; text-wrap: balance; font-size: 1.05rem; line-height: 1.6; color: #363636; margin: -0.25rem auto 1.8rem; }
+
+/* levels: three steps and the result, joined by arrows */
+.bm-levels { --gap: 1.6rem; list-style: none; margin: 0 0 3rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.6rem var(--gap); }
+.bm-levels li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* arrows: one inline SVG each (line + head in one path, both centred on y = 4.5 of a 9 px box), centred in the column gap;
+   top 16px puts the 1px line on whole pixels at y 20-21, the icons' middle (40px icons) and the result box's centre line;
+   narrower gaps shorten the line only (--aw; the viewBox is sliced from the left, the head keeps its size) */
+.bm-levels .bm-arrow { --aw: 18px; position: absolute; top: 16px; left: calc(var(--gap) / -2 - var(--aw) / 2); width: var(--aw); height: 9px;
+  margin: 0; color: var(--ink); fill: currentColor; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
+.bm-levels svg { width: 64px; height: 40px; margin-bottom: 0.45rem; }
+/* When: neutral grey spans + the players' playhead (1.5px line, downward triangle on top); What: a price tag (hole + one text line) = the sound's class label */
+.bm-levels svg .head { stroke: var(--ink); stroke-width: 1.5; }
+.bm-levels svg .fillink { fill: var(--ink); }
+.bm-levels svg .filldark { fill: #8f8f8f; }
+.bm-levels svg .fillgrey { fill: #c4c4c4; }
+.bm-levels svg .tag { fill: #fff; stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.bm-levels svg .txt { stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+.bm-levels svg .frame { fill: #ececec; stroke: #cfcfcf; }
+.bm-step-name { font-family: 'Google Sans', sans-serif; font-size: 1.15rem; line-height: 1.2; }
+.bm-step-name em { font-style: italic; font-weight: 500; }
+.bm-step-desc { font-size: 0.85rem; color: var(--grey); margin-top: 0.15rem; text-wrap: balance; }
+/* the result box is centred on the arrow line (top: 20px = the arrows and the icons' middle) */
+.bm-result .bm-step-name { position: relative; top: 20px; transform: translateY(-50%); font-weight: 500; border: 1px solid var(--ink);
+  padding: 0.3rem 0.7rem; white-space: nowrap; }
+
+.bm-result { container-type: inline-size; }
+.bm-result .bm-arrow { top: calc(50% - 4.5px); left: calc(15.5px - var(--gap) / 2 + 25% - 50cqw - var(--aw) / 2); }
+
+/* chart */
+.bm-chart { margin: 0; --h: 240px; }
+.bm-legend { list-style: none; margin: 0 0 0.5rem; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.4rem;
+  font-size: 0.85rem; color: #363636; }
+.bm-legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.bm-key { width: 14px; height: 10px; display: inline-block; }
+.bm-plotarea { display: flex; gap: 0.6rem; }
+.bm-axis { position: relative; flex: 0 0 26px; height: var(--h); margin-top: 18px; }
+.bm-axis span { position: absolute; right: 0; bottom: calc(var(--y) * 1%); transform: translateY(50%); font-size: 0.7rem; color: var(--grey);
+  font-variant-numeric: tabular-nums; }
+.bm-groups { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.bm-group { min-width: 0; }
+.bm-plot { position: relative; height: var(--h); margin-top: 18px; display: flex; align-items: flex-end; justify-content: center; gap: 14px;
+  border-bottom: 1px solid var(--ink);
+  background: repeating-linear-gradient(to top, transparent 0 calc(var(--h) / 4 - 1px), var(--hair) calc(var(--h) / 4 - 1px) calc(var(--h) / 4)); }
+.bm-bar { position: relative; width: 20%; max-width: 52px; height: calc(var(--v) * 1%); min-height: 2px; }
+.bm-bar span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 3px; font-size: 0.74rem;
+  font-variant-numeric: tabular-nums; color: var(--grey); white-space: nowrap; }
+
+.bm-qwen { background: #b5b5b5; box-shadow: inset 0 0 0 1px #8a8a8a; }
+.bm-gemini { background: #E69F00; box-shadow: inset 0 0 0 1px #B07800; }
+.bm-sb { background: var(--sb); }
+.bm-bar.bm-sb span { color: var(--sb); font-weight: 700; font-size: 0.8rem; }
+.bm-key.bm-qwen { box-shadow: inset 0 0 0 1px #8a8a8a; }
+.bm-key.bm-gemini { box-shadow: inset 0 0 0 1px #B07800; }
+.bm-level { text-align: center; margin-top: 0.55rem; font-family: 'Google Sans', sans-serif; font-size: 1.05rem; }
+.bm-level em { font-style: italic; font-weight: 500; }
+.bm-level small { display: block; font-family: 'Noto Sans', sans-serif; font-size: 0.75rem; color: var(--grey); }
+.bm-delta { text-align: center; font-size: 0.8rem; color: var(--sb); font-weight: 600; margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
+.bm-group:last-child .bm-delta { font-size: 0.9rem; }
+.bm-caption { text-align: center; text-wrap: balance; font-size: 0.9rem; color: #4a4a4a; margin-top: 1.2rem; line-height: 1.55; }
+
+@media (max-width: 900px) {
+  .bm-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.4rem; }
+  .bm-levels li:nth-child(3) .bm-arrow { display: none; }
+}
+@media (max-width: 768px) {
+  .bm-chart { --h: 170px; }
+  .bm-axis { display: none; }
+  .bm-groups { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .bm-bar { width: 21%; }
+  .bm-lead { font-size: 0.98rem; text-align: left; }
+  .bm-result .bm-step-name { font-size: 0.92rem; padding: 0.25rem 0.5rem; }
+  .bm-levels { --gap: 1.2rem; gap: 1.4rem var(--gap); }
+  .bm-levels .bm-arrow { --aw: 13px; }
+}

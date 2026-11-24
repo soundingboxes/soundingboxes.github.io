@@ -1,0 +1,199 @@
+body {
+  font-family: 'Noto Sans', sans-serif;
+}
+
+.footer .icon-link {
+    font-size: 25px;
+    color: #000;
+}
+
+.link-block a {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.dnerf {
+  font-variant: small-caps;
+}
+
+.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+.teaser {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-title {
+}
+
+.publication-banner {
+  max-height: parent;
+
+}
+
+.publication-banner video {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  object-fit: fit;
+}
+
+.publication-header .hero-body {
+}
+
+.publication-title {
+    font-family: 'Google Sans', sans-serif;
+}
+
+.publication-authors {
+    font-family: 'Google Sans', sans-serif;
+}
+
+.publication-venue {
+    color: #555;
+    width: fit-content;
+    font-weight: bold;
+}
+
+.publication-awards {
+    color: #ff3860;
+    width: fit-content;
+    font-weight: bolder;
+}
+
+.publication-authors {
+}
+
+.publication-authors a {
+   color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+    text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+.publication-banner img {
+}
+
+.publication-authors {
+  /*color: #4286f4;*/
+}
+
+.publication-video {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%;
+
+    overflow: hidden;
+    border-radius: 10px !important;
+}
+
+.publication-video iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.publication-body img {
+}
+
+.results-carousel {
+  overflow: hidden;
+}
+
+.results-carousel .item {
+  margin: 5px;
+  overflow: hidden;
+  padding: 20px;
+  font-size: 0;
+}
+
+.results-carousel video {
+  margin: 0;
+}
+
+.slider-pagination .slider-page {
+  background: #000000;
+}
+
+.eql-cntrb { 
+  font-size: smaller;
+}
+
+
+
+/* Title: two lines on desktop (the subtitle line is smaller and does not wrap); wraps naturally on phones */
+.publication-title .title-main { white-space: nowrap; }
+@media screen and (min-width: 1024px) {
+  .publication-title.title.is-1 { font-size: 3.65rem; line-height: 1.15; }
+  .publication-title .title-subline {
+    font-size: min(2.75rem, 3.9vw);  /* shrinks only between 1024 and ~1130 px so the line still fits */
+    white-space: nowrap;
+  }
+}
+@media screen and (max-width: 1023px) {
+  .publication-title.title.is-1 { font-size: 3rem; line-height: 1.15; }
+  .publication-title .title-subline { font-size: 2.1rem; display: inline-block; line-height: 1.25; margin-top: 0.3rem; }
+}
+@media screen and (max-width: 768px) {
+  .publication-title.title.is-1 { font-size: 2.5rem; }
+  .publication-title .title-subline { font-size: 1.6rem; }
+}
+
+/* Teaser video */
+.teaser .hero-body { padding-top: 0.5rem; }
+.teaser-tabs { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+.teaser-tab {
+  font-family: 'Google Sans', sans-serif; font-size: 0.95rem; cursor: pointer;
+  border: 1px solid #dbdbdb; background: #fff; color: #4a4a4a; border-radius: 999px; padding: 0.35rem 1rem;
+}
+.teaser-tab:hover { border-color: #b5b5b5; }
+.teaser-tab.is-active { background: #363636; border-color: #363636; color: #fff; }
+.teaser-frame { position: relative; border-radius: 10px; overflow: hidden; background: #000; line-height: 0;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15); }
+.teaser-frame video { width: 100%; height: auto; display: block; }
+.teaser-unmute {
+  position: absolute; right: 14px; bottom: 14px; z-index: 2; cursor: pointer; line-height: 1.2;
+  font-family: 'Google Sans', sans-serif; font-size: 0.95rem; font-weight: 600;
+  background: rgba(255, 255, 255, 0.92); color: #222; border: none; border-radius: 999px; padding: 0.5rem 1rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); transition: transform 0.15s;
+}
+.teaser-unmute:hover { transform: scale(1.04); }
+.teaser-unmute.is-hidden { display: none; }
+
+/* Lead-in sentence directly above the hero figure, full widescreen width */
+.lead-band { padding-top: 0; padding-bottom: 0.4rem; }
+.lead-text { font-family: 'Google Sans', sans-serif; font-size: 1.5rem; line-height: 1.45; color: #1c1c1c; margin: 0;
+  text-align: center; text-wrap: balance; }
+.lead-text strong { font-weight: 700; color: #1c1c1c; }
+.lead-text em { font-style: italic; }
+/* two deliberate, near-equal lines on wide screens; natural (balanced) wrapping below */
+@media (max-width: 1023px) { .lead-break { display: none; } }
+@media (max-width: 768px) { .lead-text { font-size: 1.15rem; } }
+
+/* Explore the results */
+#explore { padding-top: 3rem; }  /* with the hero section's 2.5rem: ~5.5rem between them, like the other section gaps */
+
+/* Affiliations under the author line (MultiFoley-style): institutions, then a smaller note */
+.publication-authors sup { font-size: 0.62em; margin-left: 1px; }
+/* names prominent (1.25rem, link blue); institutions 1.1rem in the paragraph text colour (#363636, as the section intros);
+   the note 0.95rem grey (#6f6f6f) */
+.publication-names { color: #1c1c1c; line-height: 1.5; }
+
+.publication-names a { color: #3273dc !important; text-decoration: none; }
+.publication-names a:hover, .publication-names a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em; }
+.publication-names a:focus-visible { outline: 1px dotted #6f6f6f; outline-offset: 2px; }
+.publication-affiliations { font-size: 1.1rem; color: #363636; margin-top: 0.45rem; }
+.publication-affiliations .author-block + .author-block { margin-left: 1.4rem; }
+.publication-note { font-size: 0.95rem; color: #6f6f6f; margin-top: 0.15rem; }
