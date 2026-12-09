@@ -12,6 +12,11 @@ body {
     margin-bottom: 5px;
 }
 
+/* gap between neighboring link buttons (arXiv, dataset, ...) */
+.link-block + .link-block {
+    margin-left: 0.35rem;
+}
+
 .dnerf {
   font-variant: small-caps;
 }
