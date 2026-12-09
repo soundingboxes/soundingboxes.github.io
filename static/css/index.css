@@ -202,3 +202,9 @@ body {
 .publication-affiliations { font-size: 1.1rem; color: #363636; margin-top: 0.45rem; }
 .publication-affiliations .author-block + .author-block { margin-left: 1.4rem; }
 .publication-note { font-size: 0.95rem; color: #6f6f6f; margin-top: 0.15rem; }
+
+/* larger asterisk for the internship footnote (beside the first author and in the note) */
+.author-star {
+    font-size: 1.4em;
+    line-height: 0;
+}

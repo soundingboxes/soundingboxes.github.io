@@ -16,7 +16,12 @@
   <meta property="og:site_name" content="Georgia Institute of Technology and Adobe Research">
   <meta property="og:title" content="SoundingBoxes: What, When, and Where Sounds Occur in Videos">
   <meta property="og:description" content="SoundingBoxes is a single audio-visual model that captions, timestamps, transcribes, and localizes every sound event in a video.">
-  <meta property="article:published_time" content="2024-01-01T00:00:00.000Z">
+  <meta property="og:url" content="https://soundingboxes.github.io/">
+  <meta property="og:image" content="https://soundingboxes.github.io/static/images/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A kitchen video frame with SoundingBoxes predictions: a box around the speaking woman and a box around the whirring hand mixer">
+  <meta property="article:published_time" content="2026-12-09T00:00:00.000Z">
   <meta property="article:author" content="https://mengyu.page/">
   <meta property="article:author" content="https://www.urinieto.com/about/">
   <meta property="article:author" content="https://research.adobe.com/person/johannes-imort/">
@@ -28,14 +33,16 @@
   <meta property="article:author" content="https://bryanrussell.org/">
   <meta property="article:author" content="https://pseeth.github.io/">
   <meta property="article:section" content="Research">
-  <meta property="article:tag" content="KEYWORD1">
-  <meta property="article:tag" content="KEYWORD2">
+  <meta property="article:tag" content="dense audio-visual grounding">
+  <meta property="article:tag" content="audio-visual learning">
+  <meta property="article:tag" content="sound source localization">
+  <meta property="article:tag" content="audio captioning">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@YOUR_TWITTER_HANDLE">
-  <meta name="twitter:creator" content="@AUTHOR_TWITTER_HANDLE">
   <meta name="twitter:title" content="SoundingBoxes: What, When, and Where Sounds Occur in Videos">
   <meta name="twitter:description" content="SoundingBoxes is a single audio-visual model that captions, timestamps, transcribes, and localizes every sound event in a video.">
+  <meta name="twitter:image" content="https://soundingboxes.github.io/static/images/preview.jpg">
+  <meta name="twitter:image:alt" content="A kitchen video frame with SoundingBoxes predictions: a box around the speaking woman and a box around the whirring hand mixer">
 
   <meta name="citation_title" content="SoundingBoxes: What, When, and Where Sounds Occur in Videos">
   <meta name="citation_author" content="Yang, Mengyu">
@@ -58,8 +65,7 @@
   <meta name="citation_author_institution" content="Adobe Research">
   <meta name="citation_author" content="Seetharaman, Prem">
   <meta name="citation_author_institution" content="Adobe Research">
-  <meta name="citation_publication_date" content="2024">
-  <meta name="citation_conference_title" content="CONFERENCE_NAME">
+  <meta name="citation_publication_date" content="2026">
   
   <meta name="theme-color" content="#2563eb">
   <meta name="msapplication-TileColor" content="#2563eb">
@@ -74,7 +80,7 @@
   <link rel="stylesheet" href="static/css/bulma-slider.min.css?v=4bc09d0d">
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css?v=aa084f01">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=f1908148">
+  <link rel="stylesheet" href="static/css/index.css?v=a9f2d511">
   <link rel="stylesheet" href="static/css/sb-player.css?v=7897311a">
   <link rel="stylesheet" href="static/css/sb-hero.css?v=e58e59c7">
   <link rel="stylesheet" href="static/css/sb-bench.css?v=61a9b7a9">
@@ -113,24 +119,19 @@
       {"@type": "Person", "name": "Bryan Russell", "url": "https://bryanrussell.org/", "affiliation": {"@type": "Organization", "name": "Adobe Research"}},
       {"@type": "Person", "name": "Prem Seetharaman", "url": "https://pseeth.github.io/", "affiliation": {"@type": "Organization", "name": "Adobe Research"}}
     ],
-    "datePublished": "2024-01-01",
-    "publisher": {
-      "@type": "Organization",
-      "name": "CONFERENCE_OR_JOURNAL_NAME"
-    },
+    "datePublished": "2026",
     "keywords": ["audio-visual learning", "sound source localization", "audio captioning", "sound event detection", "speaker diarization"],
     "abstract": "Understanding the sounds in a video requires knowing what each sound is, when it occurs, and where it is coming from. Existing works address these questions through separate tasks, such as sound source localization, diarization, timestamping, and captioning, leading to specialized models and disconnected outputs. We instead unify these into one task called dense audio-visual grounding and train a single model, SoundingBoxes, that jointly captions, timestamps, transcribes, and localizes every sound event. To train our model, we develop an annotation pipeline that cascades specialized and reasoning models to generate labels at scale. On a new benchmark that evaluates all three jointly, SoundingBoxes nearly doubles the performance of Gemini 3.1 Pro. It also achieves state-of-the-art on sound source localization and speaker attribution, while remaining competitive on timestamping and captioning.",
-    "citation": "BIBTEX_CITATION_HERE",
     "isAccessibleForFree": true,
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "about": [
       {
         "@type": "Thing",
-        "name": "RESEARCH_AREA_1"
+        "name": "Dense audio-visual grounding"
       },
       {
-        "@type": "Thing", 
-        "name": "RESEARCH_AREA_2"
+        "@type": "Thing",
+        "name": "Audio-visual learning"
       }
     ]
   }
@@ -146,7 +147,7 @@
           <div class="column has-text-centered">
             <h1 class="title is-1 publication-title"><span class="title-main">SoundingBoxes:</span><br><span class="title-subline">What, When, and Where Sounds Occur in Videos</span></h1>
             <div class="is-size-5 publication-authors publication-names">
-              <span class="author-block"><a href="https://mengyu.page/" target="_blank" rel="noopener">Mengyu Yang</a><sup>1*</sup>,</span>
+              <span class="author-block"><a href="https://mengyu.page/" target="_blank" rel="noopener">Mengyu Yang</a><sup>1<span class="author-star">*</span></sup>,</span>
               <span class="author-block"><a href="https://www.urinieto.com/about/" target="_blank" rel="noopener">Oriol Nieto</a><sup>2</sup>,</span>
               <span class="author-block"><a href="https://research.adobe.com/person/johannes-imort/" target="_blank" rel="noopener">Johannes Imort</a><sup>2</sup>,</span>
               <span class="author-block"><a href="https://anqiyang.github.io/" target="_blank" rel="noopener">Anqi Yang</a><sup>2</sup>,</span>
@@ -163,7 +164,7 @@
               <span class="author-block"><sup>2</sup>Adobe Research</span>
             </div>
             <div class="publication-authors publication-note">
-              <span class="author-block"><sup>*</sup>Work done during an internship at Adobe Research</span>
+              <span class="author-block"><sup><span class="author-star">*</span></sup>Work done during an internship at Adobe Research</span>
             </div>
 
 
